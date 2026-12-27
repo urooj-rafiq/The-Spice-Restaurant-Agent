@@ -102,11 +102,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-st.set_page_config(
-    page_title="The Spice Restaurant",
-    page_icon="🍽️"
-)
-
 st.title("🍽️ The Spice Restaurant")
 st.subheader("A Taste to Remember")
 
@@ -328,6 +323,7 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
+
 question = st.chat_input("Ask about our restaurant...")
 
 if question:
@@ -338,22 +334,22 @@ if question:
     with st.chat_message("user"):
         st.write(question)
 
-try:
-    with st.chat_message("assistant"):
-        with st.spinner("Restaurant AI Agent is thinking..."):
-            answer, st.session_state.agent_history = ask_agent(
-                question,
-                st.session_state.agent_history
-            )
+    try:
+        with st.chat_message("assistant"):
+            with st.spinner("Restaurant AI Agent is thinking..."):
+                answer, st.session_state.agent_history = ask_agent(
+                    question,
+                    st.session_state.agent_history
+                )
 
-        st.write(answer)
+            st.write(answer)
 
-    st.session_state.messages.append(
-        {"role": "assistant", "content": answer}
-    )
+        st.session_state.messages.append(
+            {"role": "assistant", "content": answer}
+        )
 
-except Exception as error:
-    st.error(f"Agent error: {error}")
+    except Exception as error:
+        st.error(f"Agent error: {error}")
 
 # Order system
 st.divider()
@@ -366,6 +362,7 @@ with st.form("order_form"):
     name = st.text_input("Customer Name")
     email = st.text_input("Email Address")
     address = st.text_input("Delivery Address")
+    phone = st.text_input("Phone Number")
 
     area = st.selectbox(
         "Delivery Area",
@@ -435,6 +432,7 @@ with st.form("order_form"):
                     "order_id": order_id,
                     "name": name,
                     "email": email,
+                    "phone": phone,
                     "address": address,
                     "items": "; ".join(selected_items),
                     "quantity": total_quantity,

@@ -22,6 +22,7 @@ COMPLAINTS_FILE = DATA_DIR / "complaints.csv"
 class OrderDetails(BaseModel):
     customer_name: str
     phone: str
+    email: str
     item: str
     quantity: int
     address: str
@@ -199,7 +200,8 @@ def place_order(order: OrderDetails) -> str:
     order_data = {
         "order_id": order_id,
         "name": order.customer_name,
-        "email": "",
+        "email": order.email,
+        "phone": order.phone,
         "address": address,
         "items": f"{item_name} x {order.quantity}",
         "quantity": order.quantity,
@@ -209,7 +211,7 @@ def place_order(order: OrderDetails) -> str:
     }
 
     headers = [
-        "order_id", "name", "email", "address",
+        "order_id", "name", "email", "phone", "address",
         "items", "quantity", "total", "status", "created_at"
     ]
 
